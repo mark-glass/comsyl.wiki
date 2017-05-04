@@ -1,8 +1,34 @@
-Install COMSYL dependences
-==========================
+# Install COMSYL dependences
 
 
-First some MPI tools. For Debian/Ubuntu: 
+These instructions work for Debian and Ubuntu Linux systems. 
+
+## System-wide dependencies
+Before starting make sure that your system has installed: 
+* python3
+* virtualenv
+
+and also these mpi tools:
+* openmpi-bin
+* openmpi-common
+* openmpi-doc
+* libopenmpi-dev
+
+Hints: 
+* To install a package (ex. openmpi-bin):
+
+    ```sudo apt-get install openmpi-bin```
+* To check is the paclage openmpi-bin is installed:
+
+    ```dpkg -l |grep openmpi-bin```
+* To see where the openmpi-bin package is installed:
+
+    ```dpkg -S openmpi-bin```
+* To see details of the openmpi-bin package:
+
+    ```dpkg -s openmpi-bin```
+
+For installing all MPI packages: 
 
 ```
 sudo apt-get install openmpi-bin
@@ -12,6 +38,7 @@ sudo get-apt install libopenmpi-dev
 
 ```
 
+## Installation of SLEPc
 
 COMSYL user the sparse eigensolver  slepc (http://slepc.upv.es/) based on petsc(https://www.mcs.anl.gov/petsc/).
 
@@ -65,7 +92,7 @@ pip install .
 
 ```
 
-And finally COMSYL:
+## And finally COMSYL:
 
 ```
 # comsyl
