@@ -40,11 +40,14 @@ sudo get-apt install libopenmpi-dev
 
 ## Installation of PETSc and SLEPc
 
-It is very important to compile petsc with the SAME mpi implementation and version with which mpi4py is/will be compiled. It is very important to compile with complex scalars: --with-scalar-type=complex
 COMSYL user the sparse eigensolver  slepc (http://slepc.upv.es/) based on petsc(https://www.mcs.anl.gov/petsc/).
+
+
+
 
 ### Install PETSc 
 
+It is very important to compile petsc with the SAME mpi implementation and version with which mpi4py is/will be compiled. It is very important to compile with complex scalars: --with-scalar-type=complex
 Install slepc and set the environment: 
 ```
 git clone -b maint https://bitbucket.org/petsc/petsc petsc
