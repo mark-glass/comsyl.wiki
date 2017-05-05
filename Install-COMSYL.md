@@ -89,21 +89,17 @@ source comsyl1env/bin/activate
 ```
 
 ### Install basic dependencies
-
+```
 #
 # Upgrade tools
 #
-```
 python -m pip install --upgrade pip
-
 # pip install --upgrade setuptools
-
 # pip install --upgrade wheel
 
 #
 # install basic dependencies
 #
-
 echo "Installing numpy"
 pip install numpy
 echo "Installing scipy"
@@ -115,7 +111,6 @@ pip install mpi4py
 ```
 
 ### Install SRW
-
 ```
 #
 # install SRW
@@ -127,14 +122,16 @@ sed -e 's/oasys1/comsyl1/g' < update_srw_from_github.sh > install_srw.sh
 chmod +x install_srw.sh
 ./install_srw.sh
 ```
+
 ### install petsc4py and slepc4py
+```
 git clone https://bitbucket.org/petsc/petsc4py.git
 cd petsc4py
 git checkout maint
 python setup.py build
 pip install .
-
-
+```
+```
 git clone https://bitbucket.org/slepc/slepc4py.git
 cd slepc4py
 python setup.py build
@@ -145,17 +142,19 @@ pip install .
 
 ```
 # comsyl
-
 git clone https://github.com/mark-glass/comsyl
 # cd comsyl/BeamlineComponents
 # git submodule update --init --recursive
 cd comsyl
 python setup.py build
 pip install .
+```
 
+Simple test: 
+```
 # simple test
 mpirun -n 4 python `pwd`/comsyl/comsyl/calculateAutocorrelation.py `pwd`/comsyl/comsyl/configurations/new_u18_2m_1h.json
-
+```
 
 ```
 
