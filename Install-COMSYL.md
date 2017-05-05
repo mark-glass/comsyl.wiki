@@ -53,24 +53,22 @@ Install slepc and set the environment:
 ```
 git clone -b maint https://bitbucket.org/petsc/petsc petsc
 cd petsc
-./configure --with-scalar-type=complex --with-debug=0
 
 echo "Set PETSc environment variables! Maybe to .bashrc"
-export PETSC_DIR=/users/srio/OASYS_VE/comsyl_srio/petsc
+export PETSC_DIR=`pwd`
 export PETSC_ARCH=arch-linux2-c-opt
 
-```
-
-
-
-I used for petsc configure:
-```
+# ./configure --with-scalar-type=complex --with-debug=0
+# I used:
 ./configure --with-cc=/usr/bin/mpicc.openmpi --with-mpi-f90=/usr/bin/mpif90.openmpi --with-mpiexec=/usr/bin/mpiexec.openmpi --with-cxx=/usr/bin/mpicxx.openmpi --with-scalar-type=complex --with-mpi-dir=/usr/lib/openmpi --with-debug=0 COPTFLAGS='-O3 -march=native -mtune=native' CXXOPTFLAGS='-O3 -march=native -mtune=native' FOPTFLAGS='-O3 -march=native -mtune=native'
+
 ```
 
 
-Then install SLEPc
+
+
 ```
+
 # Install SLEPc (see web)
 # Configure SLEPc, it will read configure parameters from PETSc installation
 export SLEPC_DIR=/users/srio/OASYS_VE/comsyl_srio/slepc-3.7.3
