@@ -57,31 +57,77 @@ cd petsc
 echo "Set PETSc environment variables! Maybe to .bashrc"
 export PETSC_DIR=`pwd`
 export PETSC_ARCH=arch-linux2-c-opt
-
 # ./configure --with-scalar-type=complex --with-debug=0
 # I used:
 ./configure --with-cc=/usr/bin/mpicc.openmpi --with-mpi-f90=/usr/bin/mpif90.openmpi --with-mpiexec=/usr/bin/mpiexec.openmpi --with-cxx=/usr/bin/mpicxx.openmpi --with-scalar-type=complex --with-mpi-dir=/usr/lib/openmpi --with-debug=0 COPTFLAGS='-O3 -march=native -mtune=native' CXXOPTFLAGS='-O3 -march=native -mtune=native' FOPTFLAGS='-O3 -march=native -mtune=native'
-
 ```
 
-
-
-
+### Install SLEPc 
+Download tar file http://slepc.upv.es/download/download.php?filename=slepc-3.7.3.tar.gz and:
 ```
-
-# Install SLEPc (see web)
+tar xvfz slepc-3.7.3.tar.gz
+mv slepc-3.7.3 slepc
+cd slepc
+export SLEPC_DIR=`pwd`
 # Configure SLEPc, it will read configure parameters from PETSc installation
-export SLEPC_DIR=/users/srio/OASYS_VE/comsyl_srio/slepc-3.7.3
+python2 ./configure
+# copy the command in the last line. For me: 
+make SLEPC_DIR=$PWD PETSC_DIR=/scisoft/XRayOptics/COMSYL/petsc PETSC_ARCH=arch-linux2-c-opt
 ```
 
-Now the Python stuff:
+## Install Python packages
+
+You may want to do it in a virtual environment:
 
 ```
-# Install numpy, scipy
+#
+# step 0: create and start python3 virtual environment
+#
+
+virtualenv -p python3 --system-site-packages comsyl1env
+source comsyl1env/bin/activate
+```
+
+### Install basic dependencies
+
+#
+# Upgrade tools
+#
+```
+python -m pip install --upgrade pip
+
+# pip install --upgrade setuptools
+
+# pip install --upgrade wheel
+
+#
+# install basic dependencies
+#
+
+echo "Installing numpy"
+pip install numpy
+echo "Installing scipy"
+pip install scipy
 # install Cython. See https://pypi.python.org/pypi/Cython/
+pip install Cython
 # Install mpi4py
-# Install srwlib
+pip install mpi4py 
+```
 
+### Install SRW
+
+```
+#
+# install SRW
+#
+
+# see https://github.com/srio/oasys-installation-scripts/blob/master/update_srw_from_github.sh
+curl -O https://raw.githubusercontent.com/srio/oasys-installation-scripts/master/update_srw_from_github.sh
+sed -e 's/oasys1/comsyl1/g' < update_srw_from_github.sh > install_srw.sh
+chmod +x install_srw.sh
+./install_srw.sh
+```
+### install petsc4py and slepc4py
 git clone https://bitbucket.org/petsc/petsc4py.git
 cd petsc4py
 git checkout maint
@@ -93,18 +139,23 @@ git clone https://bitbucket.org/slepc/slepc4py.git
 cd slepc4py
 python setup.py build
 pip install .
-
-
 ```
 
-## And finally COMSYL:
+## finally install COMSYL:
 
 ```
 # comsyl
 
-git clone <site_under_construction> comsyl
-cd comsyl/BeamlineComponents
-git submodule update --init --recursive
+git clone https://github.com/mark-glass/comsyl
+# cd comsyl/BeamlineComponents
+# git submodule update --init --recursive
+cd comsyl
+python setup.py build
+pip install .
+
+# simple test
+mpirun -n 4 python `pwd`/comsyl/comsyl/calculateAutocorrelation.py `pwd`/comsyl/comsyl/configurations/new_u18_2m_1h.json
+
 
 ```
 
