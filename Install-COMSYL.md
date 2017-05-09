@@ -143,17 +143,18 @@ pip install .
 ```
 # comsyl
 git clone https://github.com/mark-glass/comsyl
-# cd comsyl/BeamlineComponents
-# git submodule update --init --recursive
 cd comsyl
 python setup.py build
-pip install .
+python setup.py develop
 ```
 
 Simple test: 
 ```
 # simple test
-mpirun -n 4 python `pwd`/comsyl/comsyl/calculateAutocorrelation.py `pwd`/comsyl/comsyl/configurations/new_u18_2m_1h.json
+cd comsyl/comsyl
+python calculateAutocorrelation.py configurations/septest_cm_new_u18_2m_1h.json
+
+#mpirun -n 4 python `pwd`/comsyl/comsyl/calculateAutocorrelation.py #`pwd`/comsyl/comsyl/configurations/new_u18_2m_1h.json
 ```
 
 ```
