@@ -16,6 +16,7 @@ source /scisoft/XRayOptics/COMSYL/comsyl1env/bin/activate
 
 Try a short test: 
 ```
+mkdir calculations
 python /scisoft/XRayOptics/COMSYL/comsyl/comsyl/calculateAutocorrelation.py /scisoft/XRayOptics/COMSYL/comsyl/comsyl/configurations/septest_cm_new_u18_2m_1h.json
 ```
 
