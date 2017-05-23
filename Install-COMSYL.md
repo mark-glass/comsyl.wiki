@@ -152,6 +152,7 @@ Simple test:
 ```
 # simple test
 cd comsyl/comsyl
+mkdir calculations
 python calculateAutocorrelation.py configurations/septest_cm_new_u18_2m_1h.json
 
 #mpirun -n 4 python `pwd`/comsyl/comsyl/calculateAutocorrelation.py #`pwd`/comsyl/comsyl/configurations/new_u18_2m_1h.json
