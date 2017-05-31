@@ -116,11 +116,11 @@ pip install mpi4py
 # install SRW
 #
 
-# see https://github.com/srio/oasys-installation-scripts/blob/master/update_srw_from_github.sh
-curl -O https://raw.githubusercontent.com/srio/oasys-installation-scripts/master/update_srw_from_github.sh
+# see https://github.com/srio/oasys-installation-scripts/blob/master/Developers/install_srw_from_github.sh
+curl -O https://github.com/srio/oasys-installation-scripts/blob/master/Developers/install_srw_from_github.sh
 sed -e 's/oasys1/comsyl1/g' < update_srw_from_github.sh > install_srw.sh
 chmod +x install_srw.sh
-./install_srw.sh
+./install_srw_from_github.sh
 ```
 
 ### install petsc4py and slepc4py
@@ -155,7 +155,7 @@ cd comsyl/comsyl
 mkdir calculations
 python calculateAutocorrelation.py configurations/septest_cm_new_u18_2m_1h.json
 
-#mpirun -n 4 python `pwd`/comsyl/comsyl/calculateAutocorrelation.py #`pwd`/comsyl/comsyl/configurations/new_u18_2m_1h.json
+#mpirun -n 4 python `pwd`/comsyl/comsyl/calculateAutocorrelation.py `pwd`/comsyl/comsyl/configurations/new_u18_2m_1h.json
 ```
 
 ```
