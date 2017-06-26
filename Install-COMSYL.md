@@ -165,15 +165,38 @@ pip install .
 cd ..
 ```
 
-## finally install COMSYL:
+## install srxraylib and syned:
+```
+git clone https://github.com/lucarebuffi/syned
+cd syned
+python setup.py build
+pip install -e . --no-binary :all: # if fails use instead:  python setup.py develop 
+cd ..
+
+```
+
+```
+git clone https://github.com/lucarebuffi/syned
+cd syned
+python setup.py build
+pip install -e . --no-binary :all: # if fails use instead:  python setup.py develop 
+cd ..
+
+```
+
+
+
 ## finally install COMSYL:
 
 ```
 # comsyl
 git clone https://github.com/mark-glass/comsyl
 cd comsyl
+git checkout syned
 python setup.py build
 python setup.py develop
+cd ..
+
 ```
 
 Simple test: 
