@@ -167,8 +167,8 @@ cd ..
 
 ## install srxraylib and syned:
 ```
-git clone https://github.com/lucarebuffi/syned
-cd syned
+git clone https://github.com/lucarebuffi/srxraylib
+cd srxraylib
 python setup.py build
 pip install -e . --no-binary :all: # if fails use instead:  python setup.py develop 
 cd ..
