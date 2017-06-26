@@ -117,27 +117,55 @@ pip install mpi4py
 #
 
 # see https://github.com/srio/oasys-installation-scripts/blob/master/Developers/install_srw_from_github.sh
-curl -O https://github.com/srio/oasys-installation-scripts/blob/master/Developers/install_srw_from_github.sh
-sed -e 's/oasys1/comsyl1/g' < update_srw_from_github.sh > install_srw.sh
-chmod +x install_srw.sh
-./install_srw_from_github.sh
+curl -O https://raw.githubusercontent.com/srio/oasys-installation-scripts/master/Developers/install_srw_from_github.sh
+sed -i -e "s/oasys1env/comsyl1env/" install_srw_from_github.sh
+chmod +x install_srw_from_github.sh
+#test
+python -c 'import srwlib'
 ```
 
 ### install petsc4py and slepc4py
 ```
+# install petsc4py
 git clone https://bitbucket.org/petsc/petsc4py.git
 cd petsc4py
 git checkout maint
 python setup.py build
 pip install .
+cd ..
 ```
+if problems, install directly the version we used (3.6.0):
+
 ```
+# install petsc4py
+tar xvf petsc4py-3.6.0.tar.gz
+mv petsc4py-3.6.0/ petsc4py
+cd petsc4py
+python setup.py build
+pip install .
+cd ..
+```
+
+```
+# install slepc4py
 git clone https://bitbucket.org/slepc/slepc4py.git
 cd slepc4py
 python setup.py build
 pip install .
+cd ..
+```
+Again, if problems, install directly the version we used (3.6.0):
+```
+# install slepc4py
+tar xvfz slepc4py-3.6.0.tar.gz
+mv slepc4py-3.6.0 slepc4py 
+cd slepc4py
+python setup.py build
+pip install .
+cd ..
 ```
 
+## finally install COMSYL:
 ## finally install COMSYL:
 
 ```
